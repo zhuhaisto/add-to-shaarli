@@ -1,5 +1,11 @@
 # 更新日志 / Changelog
 
+## 1.9.1 (2026-12-13,双平台发布)
+- 工程改为多平台结构:`src/` 共享源码 + `platforms/chromium`、`platforms/firefox` 各自 manifest + `build.cjs` 一条命令出包。
+- 新增 Firefox 版(AMO 已提交审核):静态 host 权限、gecko 内 data_collection_permissions、正斜杠 zip 打包。
+- 测试连接提示改为显示书签总数与站点标题(Shaarli REST API 不提供版本号)。
+- 发布包:Chromium zip + Firefox xpi,均在 Releases v1.9.1。
+
 ## 1.9.1 (2026-12-12)
 - 弹窗改为**工具栏图标正下方的原生弹出菜单**(`card.html`),与其他扩展一致。
 - 开关逻辑:未收藏点图标 = 收藏并弹菜单;已收藏再点 = 静默取消收藏,菜单不弹出。
