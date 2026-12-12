@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add to Shaarli - 设置</title>
+  <style>
+    body { padding: 22px; font-family: system-ui, Arial, sans-serif; max-width: 560px; color: #222; }
+    h3 { margin: 0 0 4px; }
+    .sub { font-size: 12px; color: #666; margin: 0 0 18px; }
+    label { display: block; font-weight: 600; margin-top: 14px; }
+    input[type=url], input[type=password] { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    .check { font-weight: 400; display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+    .check input { width: auto; margin: 0; }
+    button { padding: 8px 16px; margin: 16px 8px 0 0; background: #076C42; color: white; border: none; cursor: pointer; border-radius: 3px; }
+    button.secondary { background: #555; }
+    button:hover { opacity: .88; }
+    #result { margin-top: 14px; padding: 10px; background: #f5f5f5; border-radius: 3px; font-size: 13px; white-space: pre-wrap; display: none; }
+    code { background: #eee; padding: 1px 4px; border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <h3>Add to Shaarli 设置</h3>
+  <p class="sub">v1.9.1 · 点图标弹菜单收藏；已收藏再点即取消；菜单里可改标题/标签/备注、打开书签页</p>
+
+  <label for="url">Shaarli 地址</label>
+  <input type="url" id="url" placeholder="https://shaarli.example.com">
+
+  <label for="secret">API 密钥（API secret）</label>
+  <input type="password" id="secret" placeholder="在 Shaarli：工具 → 配置 → API 密钥 获取" autocomplete="off">
+  <p class="hint" style="font-size:12px;color:#666;margin:5px 0 0">
+    只保存在本浏览器的 <code>storage.local</code>，不会同步到 Google 账号，也不会离开本机。
+    需在运行 Shaarli 的实例上开启 REST API（新版默认开启）并启用 URL rewriting。
+  </p>
+
+  <label class="check"><input type="checkbox" id="private"> 新收藏默认设为私有</label>
+  <label class="check"><input type="checkbox" id="autocheck" checked> 浏览网页时自动检测并显示“已收藏”状态</label>
+
+  <div>
+    <button id="save">保存</button>
+    <button id="test" class="secondary">测试连接</button>
+  </div>
+  <div id="result"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
