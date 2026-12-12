@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>添加到 Shaarli · Pro</title>
+  <style>
+    body { padding: 22px; font-family: system-ui, Arial, sans-serif; max-width: 560px; color: #222; }
+    h3 { margin: 0 0 14px; }
+    label { display: block; font-weight: 600; margin-top: 12px; font-size: 13px; }
+    input[type=text], textarea { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; font: inherit; }
+    textarea { min-height: 72px; resize: vertical; }
+    .check { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 400; }
+    .check input { width: auto; margin: 0; }
+    .hint { font-size: 12px; color: #666; margin: 3px 0 0; }
+    button { padding: 9px 18px; margin: 18px 8px 0 0; background: #076C42; color: white; border: none; cursor: pointer; border-radius: 3px; font-size: 14px; }
+    button.secondary { background: #666; }
+    button:hover { opacity: .88; }
+    #status { margin-top: 14px; font-size: 13px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h3>添加到 Shaarli · Pro</h3>
+
+  <label for="title">标题</label>
+  <input type="text" id="title" placeholder="书签标题">
+
+  <label for="url">链接</label>
+  <input type="text" id="url" placeholder="https://…">
+
+  <label for="tags">标签</label>
+  <input type="text" id="tags" placeholder="用空格或逗号分隔，例如：工具 阅读 AI">
+  <p class="hint">Shaarli 会自动按你设置的标签分隔符拆分。</p>
+
+  <label for="description">说明</label>
+  <textarea id="description" placeholder="备注 / 摘录（右键时选中的文字会自动填到这里）"></textarea>
+
+  <label class="check"><input type="checkbox" id="private"> 设为私有书签</label>
+
+  <div>
+    <button id="save">收藏</button>
+    <button id="cancel" class="secondary">取消</button>
+  </div>
+  <div id="status"></div>
+
+  <script src="add.js"></script>
+</body>
+</html>
