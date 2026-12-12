@@ -1,0 +1,6 @@
+{
+  "extensionName": { "message": "Add to Shaarli" },
+  "extensionDescription": { "message": "One-click save pages to your own Shaarli bookmark manager with a toolbar popup for title, tags and notes." },
+  "name": { "message": "Add to Shaarli" },
+  "description": { "message": "One-click save pages to your own Shaarli bookmark manager with a toolbar popup for title, tags and notes." }
+}
