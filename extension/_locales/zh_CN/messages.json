@@ -1,0 +1,6 @@
+{
+  "extensionName": { "message": "添加到 Shaarli" },
+  "extensionDescription": { "message": "一键把网页收藏到自己的 Shaarli 书签,点图标弹出菜单可改标题、标签和备注,再点一下即可取消收藏。" },
+  "name": { "message": "添加到 Shaarli" },
+  "description": { "message": "一键把网页收藏到自己的 Shaarli 书签,点图标弹出菜单可改标题、标签和备注,再点一下即可取消收藏。" }
+}
