@@ -7,10 +7,8 @@
 ### 安装文件
 | 浏览器 | 文件 | 安装方式 |
 |---|---|---|
-| Chrome / Edge | [Add-to-Shaarli-chromium-1.9.1.zip](../../releases/download/v1.9.1/Add-to-Shaarli-chromium-1.9.1.zip) | 解压 → `chrome://extensions` / `edge://extensions` → 开发者模式 → 加载已解压;或商店搜 Add to Shaarli |
+| Chrome / Edge | [Add-to-Shaarli-chromium-1.9.1.crx](../../releases/download/v1.9.1/Add-to-Shaarli-chromium-1.9.1.crx) | 自签 CRX,拖入 `chrome://extensions` / `edge://extensions`(可能需在开发者模式下);正式签名版待 Edge 审核通过后替换 |
 | Firefox | [Add-to-Shaarli-firefox-1.9.1.xpi](../../releases/download/v1.9.1/Add-to-Shaarli-firefox-1.9.1.xpi) | `about:debugging#/runtime/this-firefox` → 临时加载;或等 AMO 上架后从商店安装 |
-
-> 签名版 `.crx` 将在 Edge 审核通过后于 Releases 补上。
 
 ### 源码
 | 文件 | 说明 |
