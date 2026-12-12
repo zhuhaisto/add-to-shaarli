@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add to Shaarli — 隐私政策</title>
+<style>
+  body { max-width: 720px; margin: 40px auto; padding: 0 20px; font-family: system-ui, -apple-system, "Microsoft YaHei", Arial, sans-serif; line-height: 1.7; color: #222; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 18px; margin-top: 28px; }
+  code { background: #f2f2f2; padding: 1px 5px; border-radius: 3px; }
+  .muted { color: #666; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Add to Shaarli — 隐私政策</h1>
+<p class="muted">最后更新:2026-12-12 · 适用于 v2.0.0 及更高版本</p>
+
+<p>这个扩展尊重你的隐私。它被设计为<b>只和你自己配置的 Shaarli 服务器通信</b>。</p>
+
+<h2>我们访问的数据</h2>
+<ul>
+  <li>当你点击工具栏图标或使用右键菜单时,当前页面的网址和标题。</li>
+  <li>当你在网页里选中文字并选择「添加收藏 Pro」时,那段选中的文字(会自动填入说明框)。</li>
+  <li>你在设置页填写的 Shaarli 地址和 API 密钥。</li>
+</ul>
+
+<h2>我们存储的数据</h2>
+<ul>
+  <li>Shaarli 地址:存在浏览器的 <code>chrome.storage.sync</code>(仅你自己的浏览器配置文件)。</li>
+  <li><b>API 密钥:只存在 <code>chrome.storage.local</code></b>,不会同步到你的 Microsoft / Google 账号,不会离开你的设备。</li>
+  <li>两个显示偏好(默认私有、自动检测):本地存储。</li>
+</ul>
+<p>开发者无法读取上述任何存储值。</p>
+
+<h2>我们传输的数据</h2>
+<ul>
+  <li>扩展只向你填写的 Shaarli 服务器发请求(保存 / 查询 / 删除 / 修改书签)。</li>
+  <li>每次请求带一个本地生成的短期 JWT(HS512,约 9 分钟有效),用你的 API 密钥签名;<b>密钥本身不会被传输</b>。</li>
+  <li>扩展不会把任何数据发给开发者、Microsoft 或任何第三方。</li>
+</ul>
+
+<h2>我们不做的事</h2>
+<ul>
+  <li>没有统计、没有广告、没有追踪 Cookie。</li>
+  <li>不收集个人信息、不记录浏览历史。</li>
+  <li>没有远程代码:所有代码都在扩展包内,不加载外部脚本。</li>
+</ul>
+
+<h2>权限说明</h2>
+<ul>
+  <li><code>activeTab</code> — 点击图标时读取当前页网址/标题。</li>
+  <li><code>storage</code> — 记住你的 Shaarli 地址、API 密钥和偏好。</li>
+  <li><code>notifications</code> — 显示成功/失败提示。</li>
+  <li><code>tabs</code> — 打开设置页、你的 Shaarli 和 Pro 表单。</li>
+  <li><code>contextMenus</code> — 提供网页右键菜单项。</li>
+  <li>对你配置的 Shaarli 站点的主机权限 — 仅在保存设置后,针对你填写的确切来源请求。</li>
+</ul>
+
+<h2>联系</h2>
+<p>对本政策有疑问,可通过扩展商店页面的发布者联系方式联系。</p>
+</body>
+</html>
