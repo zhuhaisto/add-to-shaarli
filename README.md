@@ -1,70 +1,63 @@
 # Add to Shaarli
 
-一个把网页**一键收藏到你自己的 Shaarli 书签服务器**的浏览器扩展(Chrome / Edge,Manifest V3)。
+把网页**一键收藏到你自己的 Shaarli 书签服务器**的浏览器扩展。支持 **Chrome / Edge / Firefox**,Manifest V3。只跟你配置的服务器通信,不经过第三方,没有账号,没有追踪。
 
-核心特点:**点一下就收藏**,图标下方立刻弹出原生菜单(就是 Chrome/Edge 其他插件那种)——标题、网址、标签、备注都能改,改完点「保存修改」是直接修改这条收藏,不会重复新建。点页面别处或按 Esc,菜单立刻消失(浏览器原生行为)。鼠标移进菜单会暂停自动关闭,移开 6 秒后自动消失。
+## 下载 / 安装
 
----
+### 安装文件
+| 浏览器 | 文件 | 安装方式 |
+|---|---|---|
+| Chrome / Edge | [Add-to-Shaarli-chromium-1.9.1.zip](../../releases/download/v1.9.1/Add-to-Shaarli-chromium-1.9.1.zip) | 解压 → `chrome://extensions` / `edge://extensions` → 开发者模式 → 加载已解压;或商店搜 Add to Shaarli |
+| Firefox | [Add-to-Shaarli-firefox-1.9.1.xpi](../../releases/download/v1.9.1/Add-to-Shaarli-firefox-1.9.1.xpi) | `about:debugging#/runtime/this-firefox` → 临时加载;或等 AMO 上架后从商店安装 |
 
-## 它解决什么问题
+> 签名版 `.crx` 将在 Edge 审核通过后于 Releases 补上。
 
-Shaarli 官方/老版插件的做法是:点图标 → 弹出一个窗口 → 在 Shaarli 页面里再点一次「保存」。两步,而且没法在收藏时顺手改标题和标签。
+### 源码
+| 文件 | 说明 |
+|---|---|
+| [Add-to-Shaarli-source-1.9.1.zip](../../releases/download/v1.9.1/Add-to-Shaarli-source-1.9.1.zip) | 完整工程源码(src/platforms/build),可自己构建或审阅 |
 
-这个扩展改成:
+> Firefox 也可直接加载源码开发模式;AMO 审核通过后会有商店直链。
 
-1. **点图标 = 已收藏**(直接调 Shaarli REST API `POST /api/v1/links`),同时**图标正下方弹出原生菜单**。
-2. 菜单里就是可编辑表单:标题、网址、标签、备注、私有。保存走 `PUT /api/v1/links/{id}`,是修改,不会重复新建。
-3. **点页面别处 / 按 Esc → 菜单立刻消失**(浏览器原生 popup 行为);鼠标移入暂停自动关闭,移开 6 秒后自动消失。
-4. 工具栏图标对**已收藏**的页面显示 ✓ 角标;菜单里也有「取消收藏」按钮(`DELETE`)。
-4. 网页里右键:
-   - 「我的收藏(打开 Shaarli)」
-   - 「添加收藏 Pro(自定义标题/标签/说明)」——选中文字会自动填进说明。
+## 功能
 
-## 安装
+- **点工具栏图标** → 立即收藏当前页(`POST /api/v1/links`),并在图标正下方弹出原生菜单(标题/网址/标签/备注可改)。
+- **已收藏再点一下** → 静默取消收藏,不弹菜单(星标式开关)。
+- 菜单底部三按钮:**我的书签**(打开 Shaarli 首页)、**关闭**、**保存修改**;右上角 ⚙ 打开设置。
+- **保存修改**走 `PUT /api/v1/links/{id}`,只改这一条,不重复收藏。
+- 已收藏页面图标显示 ✓ 角标。
+- 网页右键:「我的收藏」/「添加收藏 Pro」(选中文字自动填入说明)。
 
-### 方式一:直接加载本仓库源码(开发模式)
-1. 下载/克隆本仓库。
-2. Chrome / Edge 打开 `chrome://extensions`(Edge 是 `edge://extensions`),打开「开发者模式」。
-3. 点「加载已解压的扩展程序」,选择本仓库的 `extension/` 目录。
+## 首次配置
 
-### 方式二:安装打包好的 zip
-见 [Releases](../../releases) 里的 zip(解压后按方式一加载,或在支持 zip 安装的分支浏览器里直接选 zip)。
+1. 点图标右上角 ⚙ 打开设置。
+2. 填 **Shaarli 地址**(如 `https://shaarli.example.com`)和 **API 密钥**(Shaarli → 工具 → 配置 → API secret)。
+3. 点保存,允许访问你的 Shaarli 站点;点「测试连接」确认 REST API 可用。
+4. 回任意网页点图标即可收藏。
 
-## 首次配置(必须)
-
-1. 点插件图标 → 「选项」,或 `chrome://extensions` → 详情 → 扩展程序选项。
-2. 填:
-   - **Shaarli 地址**:例如 `https://shaarli.example.com`
-   - **API 密钥**:Shaarli → 工具/管理 → 配置 → API secret
-3. 点「保存」,并在弹窗中允许访问你的 Shaarli 站点。
-4. 点「测试连接」确认成功。
-
-> 需要你的 Shaarli 开启 REST API(新版默认开启)和 URL rewriting;浏览器与服务器时间保持同步(NTP),因为 API 令牌基于时间。
+> 需要你自己的 Shaarli 开启 REST API 和 URL rewriting(新版默认支持);浏览器与服务器时间保持同步(NTP),因为 API 令牌基于时间。
 
 ## 隐私
 
-- API 密钥只存在浏览器 `chrome.storage.local`,**不同步、不上传**,只用于向你自己配置的 Shaarli 发请求。
-- 扩展不收集、不分析、不出售任何数据,没有远程代码,没有统计脚本。
-- 完整说明见 [PRIVACY.md](PRIVACY.md),公开页面版见 [privacy-policy.html](privacy-policy.html)(可放到 GitHub Pages 作为商店的隐私政策 URL)。
+API 密钥只存在浏览器 `chrome.storage.local`,不同步、不上传,只发往你自己配置的 Shaarli。没有统计、广告、追踪、远程代码。详见 [隐私政策](https://zhuhaisto.github.io/add-to-shaarli/privacy-policy.html)。
 
-## 目录结构
+## 从源码构建
 
 ```
-extension/        # 扩展源码(可直接"加载已解压")
-  manifest.json
-  background.js   # 服务端逻辑:JWT、增删改查、右键菜单、状态角标
-  card.html/js    # 工具栏原生弹窗(图标正下方):打开即收藏 + 可编辑表单
-  options.*       # 设置页
-  add.*           # Pro 表单页
-  icons/          # 图标
-  _locales/       # 语言资源
-releases/         # 各版本发布包与回退基线
+node build.cjs            # 出所有平台包到 out/
+node build.cjs firefox    # 只出 Firefox 包
 ```
 
-## 版本
-
-见 [CHANGELOG.md](CHANGELOG.md)。
+结构:
+```
+src/                    # 共享源码(js/html/icons/locales)
+platforms/chromium/     # Chrome/Edge manifest
+platforms/firefox/      # Firefox manifest
+out/                    # 构建产物
+build.cjs / pack.py     # 构建脚本
+extension/              # 旧的单平台源码(兼容保留)
+```
 
 ## 许可
 
-见 [LICENSE](LICENSE)。
+MIT,见 [LICENSE](LICENSE)。版本历史见 [CHANGELOG.md](CHANGELOG.md)。
