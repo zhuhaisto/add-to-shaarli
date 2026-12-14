@@ -1,5 +1,10 @@
 # 更新日志 / Changelog
 
+## 1.9.2 (2026-12-14,bug 修复)
+- 修复:在空白页/新标签页等不可收藏的页面点图标,「我的书签」按钮点不动——改为点击时实时从配置读取 Shaarli 地址,不再依赖收藏动作的成功返回。
+- 空白页弹窗标题改为中性文案,不再误导显示"✓ 已收藏"。
+- 发布包:Chromium crx + Firefox xpi + 源码,均在 Releases v1.9.2。
+
 ## 1.9.1 (2026-12-13,双平台发布)
 - 工程改为多平台结构:`src/` 共享源码 + `platforms/chromium`、`platforms/firefox` 各自 manifest + `build.cjs` 一条命令出包。
 - 新增 Firefox 版(AMO 已提交审核):静态 host 权限、gecko 内 data_collection_permissions、正斜杠 zip 打包。
