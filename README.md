@@ -7,13 +7,13 @@
 ### 安装文件
 | 浏览器 | 文件 | 安装方式 |
 |---|---|---|
-| Chrome / Edge | [Add-to-Shaarli-chromium-1.9.1.crx](../../releases/download/v1.9.1/Add-to-Shaarli-chromium-1.9.1.crx) | 自签 CRX,拖入 `chrome://extensions` / `edge://extensions`(可能需在开发者模式下);正式签名版待 Edge 审核通过后替换 |
-| Firefox | [Add-to-Shaarli-firefox-1.9.1.xpi](../../releases/download/v1.9.1/Add-to-Shaarli-firefox-1.9.1.xpi) | `about:debugging#/runtime/this-firefox` → 临时加载;或等 AMO 上架后从商店安装 |
+| Chrome / Edge | [Add-to-Shaarli-chromium-1.9.2.crx](../../releases/download/v1.9.2/Add-to-Shaarli-chromium-1.9.2.crx) | 自签 CRX,拖入 `chrome://extensions` / `edge://extensions`(可能需在开发者模式下);正式签名版待 Edge 审核通过后替换 |
+| Firefox | [Add-to-Shaarli-firefox-1.9.2.xpi](../../releases/download/v1.9.2/Add-to-Shaarli-firefox-1.9.2.xpi) | `about:debugging#/runtime/this-firefox` → 临时加载;或等 AMO 上架后从商店安装 |
 
 ### 源码
 | 文件 | 说明 |
 |---|---|
-| [Add-to-Shaarli-source-1.9.1.zip](../../releases/download/v1.9.1/Add-to-Shaarli-source-1.9.1.zip) | 完整工程源码(src/platforms/build),可自己构建或审阅 |
+| [Add-to-Shaarli-source-1.9.2.zip](../../releases/download/v1.9.2/Add-to-Shaarli-source-1.9.2.zip) | 完整工程源码(src/platforms/build),可自己构建或审阅 |
 
 > Firefox 也可直接加载源码开发模式;AMO 审核通过后会有商店直链。
 
