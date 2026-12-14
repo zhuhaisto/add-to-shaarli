@@ -45,6 +45,12 @@
         $('loading').style.display = 'none';
         $('form').style.display = 'block';
         $('save').disabled = true;
+        // Not a bookmarkable page (e.g. blank/new tab): show a neutral header,
+        // keep "My bookmarks" usable so the user can still open Shaarli.
+        const h = document.querySelector('h3');
+        if (h) h.textContent = 'Add to Shaarli';
+        const sl = $('statusLine');
+        if (sl) sl.textContent = '当前页面无法收藏,可从下方按钮打开你的书签。';
         return;
       }
       link = r.link;
@@ -55,8 +61,16 @@
     }
   }
 
-  $('bookmarks').addEventListener('click', () => {
-    if (baseUrl) window.open(baseUrl, '_blank', 'noopener');
+  $('bookmarks').addEventListener('click', async () => {
+    // Read the configured Shaarli URL at click time so this works even when
+    // openAction failed (blank/internal pages never populate baseUrl).
+    let url = baseUrl;
+    try {
+      const res = await chrome.storage.sync.get(['shaarliUrl']);
+      if (res && res.shaarliUrl) url = res.shaarliUrl;
+    } catch (e) { /* fall back to baseUrl */ }
+    if (url) window.open(url, '_blank', 'noopener');
+    else say('请先在设置里填 Shaarli 地址', false);
     window.close();
   });
   $('gear').addEventListener('click', () => {
