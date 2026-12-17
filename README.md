@@ -4,18 +4,26 @@
 
 ## 下载 / 安装
 
-### 安装文件
-| 浏览器 | 文件 | 安装方式 |
+### 推荐:从商店安装(自动签名,最省事)
+
+| 浏览器 | 商店 | 直链 |
 |---|---|---|
-| Chrome / Edge | [Add-to-Shaarli-chromium-1.9.2.crx](../../releases/download/v1.9.2/Add-to-Shaarli-chromium-1.9.2.crx) | 自签 CRX,拖入 `chrome://extensions` / `edge://extensions`(可能需在开发者模式下);正式签名版待 Edge 审核通过后替换 |
-| Firefox | [Add-to-Shaarli-firefox-1.9.2.xpi](../../releases/download/v1.9.2/Add-to-Shaarli-firefox-1.9.2.xpi) | `about:debugging#/runtime/this-firefox` → 临时加载;或等 AMO 上架后从商店安装 |
+| Chrome / Edge | Microsoft Edge Add-ons | [Add to Shaarli](https://microsoftedge.microsoft.com/addons/detail/iibgoecnmlpdjklcilbfecekeadfllbk) |
+| Firefox | Firefox Add-ons (AMO) | [Add to Shaarli](https://addons.mozilla.org/firefox/addon/add-to-shaarli/) |
+
+> 1.9.2 已在两个商店上架通过审核。商店版带官方签名,装了能一直用、能自动更新。
+
+### 备用:直接下载安装包
+
+| 浏览器 | 文件 | 说明 |
+|---|---|---|
+| Firefox | [Add-to-Shaarli-firefox-1.9.2.xpi](../../releases/download/v1.9.2/Add-to-Shaarli-firefox-1.9.2.xpi) | **Mozilla 官方签名版**,拖入 Firefox 即可安装 |
+| Chrome / Edge | [Add-to-Shaarli-chromium-1.9.2.crx](../../releases/download/v1.9.2/Add-to-Shaarli-chromium-1.9.2.crx) | 自签 CRX,需开发者模式;一般用户建议走上面商店链接 |
 
 ### 源码
 | 文件 | 说明 |
 |---|---|
 | [Add-to-Shaarli-source-1.9.2.zip](../../releases/download/v1.9.2/Add-to-Shaarli-source-1.9.2.zip) | 完整工程源码(src/platforms/build),可自己构建或审阅 |
-
-> Firefox 也可直接加载源码开发模式;AMO 审核通过后会有商店直链。
 
 ## 功能
 
