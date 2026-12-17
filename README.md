@@ -18,7 +18,7 @@
 | 浏览器 | 文件 | 说明 |
 |---|---|---|
 | Firefox | [Add-to-Shaarli-firefox-1.9.2.xpi](../../releases/download/v1.9.2/Add-to-Shaarli-firefox-1.9.2.xpi) | **Mozilla 官方签名版**,拖入 Firefox 即可安装 |
-| Chrome / Edge | [Add-to-Shaarli-chromium-1.9.2.crx](../../releases/download/v1.9.2/Add-to-Shaarli-chromium-1.9.2.crx) | 自签 CRX,需开发者模式;一般用户建议走上面商店链接 |
+| Chrome / Edge | [Add-to-Shaarli-chromium-1.9.2.crx](../../releases/download/v1.9.2/Add-to-Shaarli-chromium-1.9.2.crx) | **Microsoft Edge 商店签名版**,可直接拖入 Edge 安装 |
 
 ### 源码
 | 文件 | 说明 |
